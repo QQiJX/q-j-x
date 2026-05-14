@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑龙江·鸡西 - 北国冰雪之城</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Microsoft YaHei", sans-serif;
+  
+  /* 真正的鸡西城市全景背景 */
+  background-image: url(img/jixi.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 背景遮罩，文字更清晰 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: -1;
+}
+
+.snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.title {
+  font-size: 52px;
+  background: linear-gradient(90deg, #56c9fe, #91b3f7);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+  text-shadow: 0 0 20px rgba(86, 201, 254, 0.3);
+}
+
+.subtitle {
+  font-size: 20px;
+  color: rgba(255,255,255,0.8);
+}
+
+.card-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.4s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(86, 201, 254, 0.25);
+  border-color: rgba(86, 201, 254, 0.4);
+}
+
+.card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card h2 {
+  font-size: 22px;
+  color: #56c9fe;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tag {
+  padding: 5px 10px;
+  background: rgba(86, 201, 254, 0.18);
+  color: #56c9fe;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 70px;
+  color: rgba(255,255,255,0.6);
+  font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+<canvas class="snow" id="snow"></canvas>
+
+<div class="container">
+  <div class="header">
+    <h1 class="title">❄️ 黑龙江 · 鸡西</h1>
+    <p class="subtitle">北国冰雪之城 | 中国石墨之都 | 东北魅力名城</p>
+  </div>
+
+  <div class="card-group">
+    <div class="card">
+      <!-- 鸡西冷面 -->
+      <img class="card-img"src="img/lm.jpg"alt="鸡西大冷面">
+      <div class="card-body">
+        <h2>🍜 鸡西大冷面</h2>
+        <p>鸡西最具代表性的特色美食，酸甜爽口、冰凉解暑，是东北夏天的灵魂味道！</p>
+        <div class="tags">
+          <span class="tag">特色美食</span>
+          <span class="tag">鸡西招牌</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- 兴凯湖 -->
+       <img class="card-img"src="img/xkh.jpg">
+      <div class="card-body">
+        <h2>⛰️ 兴凯湖</h2>
+        <p>中俄界湖，气势磅礴如大海，碧波万顷、水鸟成群，鸡西最著名自然景观。</p>
+        <div class="tags">
+          <span class="tag">自然风景</span>
+          <span class="tag">国家景区</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- 鸡西城市 -->
+  <img class="card-img"src="img/jx.jpg">
+      <div class="card-body">
+        <h2>⚒️ 煤城·石墨之都</h2>
+        <p>中国重要煤炭基地，全球知名石墨之都，工业底蕴深厚，城市特色鲜明。</p>
+        <div class="tags">
+          <span class="tag">工业名城</span>
+          <span class="tag">资源城市</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- 虎头要塞 -->
+     <img class="card-img"src="img/htys.jpg">
+      <div class="card-body">
+        <h2>🏛️ 红色历史</h2>
+        <p>虎头要塞、珍宝岛等历史遗址，鸡西拥有厚重的红色文化与纪念意义。</p>
+        <div class="tags">
+          <span class="tag">历史文化</span>
+          <span class="tag">红色旅游</span>
+        </div>
+      </div>
+    </div>
+	
+	
+	  <div class="card">
+	    <!-- 鸡西刀削面 -->
+	    <img class="card-img"src="img/dxm.jpg">
+	    <div class="card-body">
+	      <h2>🍜 鸡西刀削面</h2>
+	      <p>面条筋道爽滑，汤汁浓郁入味，配上秘制辣汤与特色配菜，麻辣鲜香、越吃越香，是本地人最爱的街头经典美味。</p>
+	      <div class="tags">
+	        <span class="tag">特色美食</span>
+	        <span class="tag">鸡西招牌</span>
+	      </div>
+	    </div>
+  </div>
+  <div class="card">
+    <!-- 虎头要塞 -->
+   <img class="card-img"src="img/bwg.jpg">
+    <div class="card-body">
+      <h2>🏛️ 博物馆</h2>
+      <p>全面展现鸡西从远古文明、煤炭开发到近代发展的完整历史脉络。</p>
+      <div class="tags">
+        <span class="tag">历史文化</span>
+        <span class="tag">红色旅游</span>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="footer">
+    <center><p>我爱我的家乡 · 黑龙江鸡西 ❤️</p></center>
+  </div>
+</div>
+
+
+<script>
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+let snowflakes = [];
+
+class Snow {
+  constructor() {
+    this.x = Math.random() * w;
+    this.y = Math.random() * h;
+    this.r = Math.random() * 2 + 1;
+    this.speed = Math.random() * 1 + 0.5;
+  }
+  update() {
+    this.y += this.speed;
+    if (this.y > h) this.y = 0;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fill();
+  }
+}
+
+function createSnow(num) {
+  for (let i = 0; i < num; i++) snowflakes.push(new Snow());
+}
+createSnow(120);
+
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  snowflakes.forEach(s => { s.update(); s.draw(); });
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.onresize = () => {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+};
+</script>
+</body>
+</html>
